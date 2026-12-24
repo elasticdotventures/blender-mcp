@@ -1872,7 +1872,8 @@ class BLENDERMCPPreferences(bpy.types.AddonPreferences):
             endpoint = _normalize_endpoint(self.vllm_endpoint)
             self.vllm_endpoint = endpoint
             _update_vllm_settings(endpoint=endpoint)
-        scene = bpy.context.scene
+        # No scene while register() runs under a restricted context.
+        scene = getattr(bpy.context, "scene", None)
         if scene and hasattr(scene, "blendermcp_vllm_endpoint"):
             current = scene.blendermcp_vllm_endpoint or ""
             if not current.strip():
